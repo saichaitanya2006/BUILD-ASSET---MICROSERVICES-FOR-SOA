@@ -1,0 +1,10 @@
+
+.metadata/
+**/target/
+**/build/
+.classpath
+.project
+.settings/
+*.log
+.env
+
