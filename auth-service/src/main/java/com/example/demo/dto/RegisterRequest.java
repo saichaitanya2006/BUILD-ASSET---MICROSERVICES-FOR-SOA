@@ -1,3 +1,4 @@
+
 package com.example.demo.dto;
 
 public class RegisterRequest {
@@ -5,9 +6,6 @@ public class RegisterRequest {
     private String username;
     private String email;
     private String password;
-
-    public RegisterRequest() {
-    }
 
     public String getUsername() {
         return username;

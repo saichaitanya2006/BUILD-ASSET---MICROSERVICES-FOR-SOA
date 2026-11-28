@@ -1,0 +1,472 @@
+{
+  "info": {
+    "name": "BuildAsset Logistics Platform - Microservices Test Suite",
+    "_postman_id": "b1a43a0e-7d6f-4c57-8bfa-buildasset001",
+    "description": "Full end-to-end API test suite for PS048: On-Demand Construction Equipment Rental and Asset Dispatch System. All requests can be run against either API Gateway (port 8080) or direct microservice ports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contractorId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "equipmentId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "rentalId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "dispatchId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Auth Service",
+      "item": [
+        {
+          "name": "Register New User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"contractor_apex\",\n  \"email\": \"apex@heavyinfra.com\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User & Get JWT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set('authToken', jsonData.token);",
+                  "    console.log('Saved JWT Token: ' + jsonData.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"apex@heavyinfra.com\",\n  \"password\": \"SecurePass123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Verify JWT Token",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Contractor Service",
+      "item": [
+        {
+          "name": "Create Contractor Profile",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marcus Vance\",\n  \"email\": \"marcus.vance@apexheavy.com\",\n  \"phone\": \"+1-555-019-2834\",\n  \"company\": \"Apex Heavy Infrastructure Ltd\",\n  \"address\": \"440 Industrial Parkway, Austin, TX\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contractors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contractors"]
+            }
+          }
+        },
+        {
+          "name": "Get All Contractors",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contractors",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contractors"]
+            }
+          }
+        },
+        {
+          "name": "Get Contractor By ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contractors/{{contractorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contractors", "{{contractorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Contractor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Marcus Vance\",\n  \"email\": \"marcus.vance@apexheavy.com\",\n  \"phone\": \"+1-555-019-2834\",\n  \"company\": \"Apex Heavy Infrastructure LLC\",\n  \"address\": \"700 Silicon Blvd, Austin, TX\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/contractors/{{contractorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contractors", "{{contractorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Contractor",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/contractors/{{contractorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "contractors", "{{contractorId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Equipment Service",
+      "item": [
+        {
+          "name": "Create Equipment Asset",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"CAT 320 Hydraulic Excavator\",\n  \"type\": \"Excavator\",\n  \"model\": \"320 GC Tier 4\",\n  \"manufacturer\": \"Caterpillar Inc.\",\n  \"registrationNumber\": \"CAT-EX-320-TX9\",\n  \"dailyRate\": 680.00,\n  \"status\": \"AVAILABLE\",\n  \"location\": \"Central Equipment Yard, Dallas TX\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/equipment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipment"]
+            }
+          }
+        },
+        {
+          "name": "Get All Equipment",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/equipment",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipment"]
+            }
+          }
+        },
+        {
+          "name": "Get Equipment By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/equipment/{{equipmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipment", "{{equipmentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Equipment Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipment/{{equipmentId}}/status?status=RENTED",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipment", "{{equipmentId}}", "status"],
+              "query": [
+                { "key": "status", "value": "RENTED" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Equipment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/equipment/{{equipmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "equipment", "{{equipmentId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Rental Service",
+      "item": [
+        {
+          "name": "Create Rental Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contractorId\": 1,\n  \"equipmentId\": 1,\n  \"startDate\": \"2026-11-01\",\n  \"endDate\": \"2026-11-08\",\n  \"durationDays\": 7,\n  \"dailyRate\": 680.00,\n  \"totalAmount\": 4760.00,\n  \"status\": \"PENDING\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals"]
+            }
+          }
+        },
+        {
+          "name": "Get All Rentals",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals"]
+            }
+          }
+        },
+        {
+          "name": "Get Rental By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/{{rentalId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "{{rentalId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Rentals by Contractor",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/contractor/{{contractorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "contractor", "{{contractorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Rentals by Equipment",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/equipment/{{equipmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "equipment", "{{equipmentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Rental Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/{{rentalId}}/status?status=APPROVED",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "{{rentalId}}", "status"],
+              "query": [
+                { "key": "status", "value": "APPROVED" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Rental",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/rentals/{{rentalId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "rentals", "{{rentalId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Dispatch Service",
+      "item": [
+        {
+          "name": "Create Dispatch Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rentalId\": 1,\n  \"equipmentId\": 1,\n  \"contractorId\": 1,\n  \"pickupLocation\": \"Central Logistics Hub, Dallas TX\",\n  \"deliveryLocation\": \"Job Site Beta - Metro Highway Extension\",\n  \"dispatchDate\": \"2026-11-01T08:00:00\",\n  \"deliveryDate\": \"2026-11-01T12:30:00\",\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches"]
+            }
+          }
+        },
+        {
+          "name": "Get All Dispatches",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches"]
+            }
+          }
+        },
+        {
+          "name": "Get Dispatch By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches/{{dispatchId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches", "{{dispatchId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Dispatches by Contractor",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches/contractor/{{contractorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches", "contractor", "{{contractorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Dispatches by Equipment",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches/equipment/{{equipmentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches", "equipment", "{{equipmentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Dispatch Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches/{{dispatchId}}/status?status=IN_TRANSIT",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches", "{{dispatchId}}", "status"],
+              "query": [
+                { "key": "status", "value": "IN_TRANSIT" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Dispatch",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{authToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/dispatches/{{dispatchId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "dispatches", "{{dispatchId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

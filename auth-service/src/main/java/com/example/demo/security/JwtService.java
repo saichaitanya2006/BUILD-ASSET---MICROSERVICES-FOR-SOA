@@ -18,8 +18,17 @@ public class JwtService {
     @Value("${jwt.secret}")
     private String secret;
 
-    // Create secret key
+    private static final long TOKEN_VALIDITY =
+            1000L * 60 * 60; // 1 hour
+
+    // Generate signing key
     private SecretKey getSigningKey() {
+
+        if (secret == null || secret.length() < 32) {
+            throw new IllegalStateException(
+                    "JWT secret must contain at least 32 characters"
+            );
+        }
 
         return Keys.hmacShaKeyFor(
                 secret.getBytes(StandardCharsets.UTF_8)
@@ -30,9 +39,8 @@ public class JwtService {
     public String generateToken(String email) {
 
         Date now = new Date();
-
         Date expiration = new Date(
-                now.getTime() + 1000L * 60 * 60
+                now.getTime() + TOKEN_VALIDITY
         );
 
         return Jwts.builder()
@@ -55,11 +63,10 @@ public class JwtService {
         return claims.getSubject();
     }
 
-    // Validate token
+    // Validate JWT token
     public boolean validateToken(String token) {
 
         try {
-
             Jwts.parser()
                     .verifyWith(getSigningKey())
                     .build()
@@ -67,10 +74,8 @@ public class JwtService {
 
             return true;
 
-        } catch (Exception e) {
-
+        } catch (Exception exception) {
             return false;
         }
     }
 }
-
