@@ -59,10 +59,10 @@ services:
     dockerfilePath: ./Dockerfile
     dockerContext: .
     plan: free
+    region: ohio
     autoDeployTrigger: commit
     envVars:
       - fromGroup: ba-runtime
-      - fromGroup: ba-config-auth
       - key: CONFIG_IMPORT
         value: optional:configserver:https://ba-config-server.onrender.com
       - key: SPRING_CLOUD_CONFIG_USERNAME
@@ -75,6 +75,18 @@ services:
           type: web
           name: ba-config-server
           envVarKey: SPRING_SECURITY_USER_PASSWORD
+      - key: DATABASE_URL
+        fromDatabase:
+          name: buildasset-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: buildasset-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: buildasset-db
+          property: password
 
   - type: web
     name: ba-contractor-service
