@@ -115,11 +115,11 @@ Or double-click `.\scripts\stop-all.bat`.
 
 ## Render Demo Deployment
 
-The root [render.yaml](render.yaml) Blueprint deploys the gateway, service registry, config server, and all seven business services, with a shared PostgreSQL database. In Render, create a new Blueprint from this repository and use the `main` branch.
+The root [render.yaml](render.yaml) Blueprint deploys the gateway, service registry, config server, and all seven business services. Its database-backed services reuse the existing Render `buildasset-db` instance in Ohio; they therefore share its data and must remain in the same region.
 
 The gateway is the public API entry point. Back-end APIs require the JWT returned by the auth endpoints; use that token as a `Bearer` token for other routes.
 
-This Blueprint intentionally uses free resources for a demo. Free web services can sleep after inactivity, the workspace has a shared monthly free-instance-hour allowance, and the free PostgreSQL database expires after 30 days. This setup is not intended for production or durable data.
+This Blueprint intentionally uses free resources for a demo. Free web services can sleep after inactivity, the workspace has a shared monthly free-instance-hour allowance, and the free PostgreSQL database expires after 30 days. The services share `buildasset-db` with any existing deployments that use it, so this setup is not intended for production or durable data.
 
 ---
 
