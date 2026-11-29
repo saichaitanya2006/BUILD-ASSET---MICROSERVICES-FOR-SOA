@@ -1,0 +1,305 @@
+services:
+  - type: web
+    name: ba-eureka
+    runtime: docker
+    rootDir: eureka-server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-config-auth
+
+  - type: web
+    name: ba-config-server
+    runtime: docker
+    rootDir: config-server
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-config-auth
+
+  - type: web
+    name: ba-api-gateway
+    runtime: docker
+    rootDir: api-gateway
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    healthCheckPath: /actuator/health
+    envVars:
+      - fromGroup: ba-runtime
+      - key: DISCOVERY_LOCATOR_ENABLED
+        value: "false"
+      - key: AUTH_SERVICE_URL
+        value: https://ba-auth-service.onrender.com
+      - key: CONTRACTOR_SERVICE_URL
+        value: https://ba-contractor-service.onrender.com
+      - key: EQUIPMENT_SERVICE_URL
+        value: https://ba-equipment-service.onrender.com
+      - key: RENTAL_SERVICE_URL
+        value: https://ba-rental-service.onrender.com
+      - key: DISPATCH_SERVICE_URL
+        value: https://ba-dispatch-service.onrender.com
+      - key: PAYMENT_SERVICE_URL
+        value: https://ba-payment-service.onrender.com
+      - key: NOTIFICATION_SERVICE_URL
+        value: https://ba-notification-service.onrender.com
+
+  - type: web
+    name: ba-auth-service
+    runtime: docker
+    rootDir: auth-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - fromGroup: ba-config-auth
+      - key: CONFIG_IMPORT
+        value: optional:configserver:https://ba-config-server.onrender.com
+      - key: SPRING_CLOUD_CONFIG_USERNAME
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_NAME
+      - key: SPRING_CLOUD_CONFIG_PASSWORD
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_PASSWORD
+
+  - type: web
+    name: ba-contractor-service
+    runtime: docker
+    rootDir: contractor-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - fromGroup: ba-config-auth
+      - key: CONFIG_IMPORT
+        value: optional:configserver:https://ba-config-server.onrender.com
+      - key: SPRING_CLOUD_CONFIG_USERNAME
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_NAME
+      - key: SPRING_CLOUD_CONFIG_PASSWORD
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_PASSWORD
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:${DATABASE_URL}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ba-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ba-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ba-postgres
+          property: password
+
+  - type: web
+    name: ba-equipment-service
+    runtime: docker
+    rootDir: equipment-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - fromGroup: ba-config-auth
+      - key: CONFIG_IMPORT
+        value: optional:configserver:https://ba-config-server.onrender.com
+      - key: SPRING_CLOUD_CONFIG_USERNAME
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_NAME
+      - key: SPRING_CLOUD_CONFIG_PASSWORD
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_PASSWORD
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:${DATABASE_URL}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ba-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ba-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ba-postgres
+          property: password
+
+  - type: web
+    name: ba-dispatch-service
+    runtime: docker
+    rootDir: dispatch-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - fromGroup: ba-config-auth
+      - key: CONFIG_IMPORT
+        value: optional:configserver:https://ba-config-server.onrender.com
+      - key: SPRING_CLOUD_CONFIG_USERNAME
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_NAME
+      - key: SPRING_CLOUD_CONFIG_PASSWORD
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_PASSWORD
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:${DATABASE_URL}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ba-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ba-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ba-postgres
+          property: password
+
+  - type: web
+    name: ba-rental-service
+    runtime: docker
+    rootDir: rental-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - fromGroup: ba-config-auth
+      - key: CONFIG_IMPORT
+        value: optional:configserver:https://ba-config-server.onrender.com
+      - key: SPRING_CLOUD_CONFIG_USERNAME
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_NAME
+      - key: SPRING_CLOUD_CONFIG_PASSWORD
+        fromService:
+          type: web
+          name: ba-config-server
+          envVarKey: SPRING_SECURITY_USER_PASSWORD
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:${DATABASE_URL}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ba-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ba-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ba-postgres
+          property: password
+
+  - type: web
+    name: ba-payment-service
+    runtime: docker
+    rootDir: payment-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:${DATABASE_URL}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ba-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ba-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ba-postgres
+          property: password
+      - key: RENTAL_SERVICE_URL
+        value: https://ba-rental-service.onrender.com/api/rentals/
+      - key: NOTIFICATION_SERVICE_URL
+        value: https://ba-notification-service.onrender.com/api/notifications
+
+  - type: web
+    name: ba-notification-service
+    runtime: docker
+    rootDir: notification-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroup: ba-runtime
+      - key: SPRING_DATASOURCE_URL
+        value: jdbc:${DATABASE_URL}
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ba-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: ba-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: ba-postgres
+          property: password
+
+databases:
+  - name: ba-postgres
+    databaseName: buildasset
+    user: buildasset
+    plan: free
+    region: oregon
+    ipAllowList: []
+
+envVarGroups:
+  - name: ba-runtime
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: EUREKA_REGISTER
+        value: "false"
+      - key: EUREKA_FETCH
+        value: "false"
+
+  - name: ba-config-auth
+    envVars:
+      - key: SPRING_SECURITY_USER_NAME
+        value: buildasset-config
+      - key: SPRING_SECURITY_USER_PASSWORD
+        generateValue: true

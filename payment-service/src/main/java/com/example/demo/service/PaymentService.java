@@ -3,6 +3,11 @@ package com.example.demo.service;
 import com.example.demo.entity.Payment;
 import com.example.demo.repository.PaymentRepository;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -15,17 +20,17 @@ public class PaymentService {
     private final PaymentRepository paymentRepository;
     private final RestTemplate restTemplate = new RestTemplate();
 
-    private static final String RENTAL_URL =
-            "http://localhost:8085/api/rentals/";
+    @Value("${services.rental.url}")
+    private String rentalUrl;
 
-    private static final String NOTIFICATION_URL =
-            "http://localhost:8087/api/notifications";
+    @Value("${services.notification.url}")
+    private String notificationUrl;
 
     public PaymentService(PaymentRepository paymentRepository) {
         this.paymentRepository = paymentRepository;
     }
 
-    public Payment createPayment(Payment payment) {
+    public Payment createPayment(Payment payment, String authorization) {
 
         if (payment.getRentalId() == null) {
             throw new RuntimeException("Rental ID is required");
@@ -41,10 +46,14 @@ public class PaymentService {
         }
 
         // 1. Fetch rental details from Rental Service
-        Map<String, Object> rental = restTemplate.getForObject(
-                RENTAL_URL + payment.getRentalId(),
-                Map.class
-        );
+        HttpHeaders headers = new HttpHeaders();
+        headers.set(HttpHeaders.AUTHORIZATION, authorization);
+        ResponseEntity<Map> rentalResponse = restTemplate.exchange(
+                rentalUrl + payment.getRentalId(),
+                HttpMethod.GET,
+                new HttpEntity<>(headers),
+                Map.class);
+        Map<String, Object> rental = rentalResponse.getBody();
 
         if (rental == null) {
             throw new RuntimeException("Rental not found");
@@ -114,8 +123,8 @@ public class PaymentService {
             );
 
             restTemplate.postForObject(
-                    NOTIFICATION_URL,
-                    notification,
+                    notificationUrl,
+                    new HttpEntity<>(notification, headers),
                     Map.class
             );
 

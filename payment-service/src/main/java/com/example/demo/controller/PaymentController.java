@@ -3,6 +3,7 @@ package com.example.demo.controller;
 import com.example.demo.entity.Payment;
 import com.example.demo.service.PaymentService;
 
+import org.springframework.http.HttpHeaders;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,8 +22,10 @@ public class PaymentController {
 
     // CREATE PAYMENT
     @PostMapping
-    public Payment createPayment(@RequestBody Payment payment) {
-        return paymentService.createPayment(payment);
+    public Payment createPayment(
+            @RequestBody Payment payment,
+            @RequestHeader(HttpHeaders.AUTHORIZATION) String authorization) {
+        return paymentService.createPayment(payment, authorization);
     }
 
     // GET ALL PAYMENTS
