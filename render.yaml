@@ -19,7 +19,10 @@ services:
     plan: free
     autoDeployTrigger: commit
     envVars:
-      - fromGroup: ba-config-auth
+      - key: SPRING_SECURITY_USER_NAME
+        value: buildasset-config
+      - key: SPRING_SECURITY_USER_PASSWORD
+        generateValue: true
 
   - type: web
     name: ba-api-gateway
