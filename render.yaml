@@ -38,7 +38,7 @@ services:
       - key: DISCOVERY_LOCATOR_ENABLED
         value: "false"
       - key: AUTH_SERVICE_URL
-        value: https://ba-auth-service.onrender.com
+        value: https://ba-auth-service-ohio.onrender.com
       - key: CONTRACTOR_SERVICE_URL
         value: https://ba-contractor-service.onrender.com
       - key: EQUIPMENT_SERVICE_URL
@@ -53,7 +53,7 @@ services:
         value: https://ba-notification-service.onrender.com
 
   - type: web
-    name: ba-auth-service
+    name: ba-auth-service-ohio
     runtime: docker
     rootDir: auth-service
     dockerfilePath: ./Dockerfile
