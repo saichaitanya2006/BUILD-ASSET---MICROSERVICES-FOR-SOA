@@ -1,0 +1,711 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BuildAsset Logistics Platform - Microservices API",
+    "description": "Comprehensive RESTful API specification for the BuildAsset On-Demand Construction Equipment Rental and Asset Dispatch System (SOA Microservices Architecture).",
+    "version": "1.0.0",
+    "contact": {
+      "name": "BuildAsset Engineering Team",
+      "email": "engineering@buildasset.io"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "API Gateway (Central Ingress Proxy)"
+    },
+    {
+      "url": "http://localhost:8081",
+      "description": "Direct Auth Service Port"
+    },
+    {
+      "url": "http://localhost:8082",
+      "description": "Direct Contractor Service Port"
+    },
+    {
+      "url": "http://localhost:8083",
+      "description": "Direct Equipment Service Port"
+    },
+    {
+      "url": "http://localhost:8084",
+      "description": "Direct Dispatch Service Port"
+    },
+    {
+      "url": "http://localhost:8085",
+      "description": "Direct Rental Service Port"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Enter the JWT token obtained from POST /api/auth/login"
+      }
+    },
+    "schemas": {
+      "RegisterRequest": {
+        "type": "object",
+        "required": ["username", "email", "password"],
+        "properties": {
+          "username": { "type": "string", "example": "contractor_apex" },
+          "email": { "type": "string", "format": "email", "example": "apex@heavyinfra.com" },
+          "password": { "type": "string", "format": "password", "example": "SecurePass123!" }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "example": "apex@heavyinfra.com" },
+          "password": { "type": "string", "format": "password", "example": "SecurePass123!" }
+        }
+      },
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "token": { "type": "string", "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." },
+          "message": { "type": "string", "example": "Login successful" }
+        }
+      },
+      "TokenVerificationResponse": {
+        "type": "object",
+        "properties": {
+          "valid": { "type": "boolean", "example": true },
+          "email": { "type": "string", "example": "apex@heavyinfra.com" }
+        }
+      },
+      "Contractor": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "format": "int64", "example": 1, "readOnly": true },
+          "name": { "type": "string", "example": "Marcus Vance" },
+          "email": { "type": "string", "format": "email", "example": "marcus.vance@apexheavy.com" },
+          "phone": { "type": "string", "example": "+1-555-019-2834" },
+          "company": { "type": "string", "example": "Apex Heavy Infrastructure Ltd" },
+          "address": { "type": "string", "example": "440 industrial Parkway, Austin, TX" }
+        }
+      },
+      "EquipmentStatus": {
+        "type": "string",
+        "enum": ["AVAILABLE", "RENTED", "UNDER_MAINTENANCE", "IN_TRANSIT", "DECOMMISSIONED"],
+        "example": "AVAILABLE"
+      },
+      "Equipment": {
+        "type": "object",
+        "required": ["name", "type", "registrationNumber", "dailyRate", "status"],
+        "properties": {
+          "id": { "type": "integer", "format": "int64", "example": 101, "readOnly": true },
+          "name": { "type": "string", "example": "CAT 320 Hydraulic Excavator" },
+          "type": { "type": "string", "example": "Excavator" },
+          "model": { "type": "string", "example": "320 GC Tier 4" },
+          "manufacturer": { "type": "string", "example": "Caterpillar Inc." },
+          "registrationNumber": { "type": "string", "example": "CAT-EX-320-TX9" },
+          "dailyRate": { "type": "number", "format": "double", "example": 680.00 },
+          "status": { "$ref": "#/components/schemas/EquipmentStatus" },
+          "location": { "type": "string", "example": "Central Equipment Yard, Dallas TX" }
+        }
+      },
+      "RentalStatus": {
+        "type": "string",
+        "enum": ["PENDING", "APPROVED", "ACTIVE", "COMPLETED", "CANCELLED"],
+        "example": "PENDING"
+      },
+      "Rental": {
+        "type": "object",
+        "required": ["contractorId", "equipmentId", "startDate", "endDate"],
+        "properties": {
+          "id": { "type": "integer", "format": "int64", "example": 501, "readOnly": true },
+          "contractorId": { "type": "integer", "format": "int64", "example": 1 },
+          "equipmentId": { "type": "integer", "format": "int64", "example": 101 },
+          "startDate": { "type": "string", "format": "date", "example": "2026-11-01" },
+          "endDate": { "type": "string", "format": "date", "example": "2026-11-08" },
+          "durationDays": { "type": "integer", "format": "int64", "example": 7 },
+          "dailyRate": { "type": "number", "format": "double", "example": 680.00 },
+          "totalAmount": { "type": "number", "format": "double", "example": 4760.00 },
+          "status": { "$ref": "#/components/schemas/RentalStatus" }
+        }
+      },
+      "DispatchStatus": {
+        "type": "string",
+        "enum": ["SCHEDULED", "IN_TRANSIT", "DELIVERED", "RETURNED", "CANCELLED"],
+        "example": "SCHEDULED"
+      },
+      "Dispatch": {
+        "type": "object",
+        "required": ["rentalId", "equipmentId", "contractorId", "status"],
+        "properties": {
+          "id": { "type": "integer", "format": "int64", "example": 901, "readOnly": true },
+          "rentalId": { "type": "integer", "format": "int64", "example": 501 },
+          "equipmentId": { "type": "integer", "format": "int64", "example": 101 },
+          "contractorId": { "type": "integer", "format": "int64", "example": 1 },
+          "pickupLocation": { "type": "string", "example": "Central Logistics Hub, Dallas TX" },
+          "deliveryLocation": { "type": "string", "example": "Job Site Beta - Metro Highway Extension" },
+          "dispatchDate": { "type": "string", "format": "date-time", "example": "2026-11-01T08:00:00" },
+          "deliveryDate": { "type": "string", "format": "date-time", "example": "2026-11-01T12:30:00" },
+          "status": { "$ref": "#/components/schemas/DispatchStatus" }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "status": { "type": "integer", "example": 400 },
+          "error": { "type": "string", "example": "Bad Request" },
+          "message": { "type": "string", "example": "Validation failed for field 'email'" },
+          "path": { "type": "string", "example": "/api/contractors" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": ["Authentication Service"],
+        "summary": "Register a new user account",
+        "description": "Registers a new contractor or fleet manager with hashed password storage.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RegisterRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User account created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "integer" },
+                    "username": { "type": "string" },
+                    "email": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Email or Username already taken" }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": ["Authentication Service"],
+        "summary": "Authenticate user & issue JWT",
+        "description": "Validates user credentials and returns a cryptographic JWT token for authorization.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/LoginRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authentication successful",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AuthResponse" }
+              }
+            }
+          },
+          "401": { "description": "Invalid email or password" }
+        }
+      }
+    },
+    "/api/auth/verify": {
+      "get": {
+        "tags": ["Authentication Service"],
+        "summary": "Verify JWT Bearer Token",
+        "description": "Validates the signature and expiration of a JWT token from Authorization header.",
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Token is valid",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/TokenVerificationResponse" }
+              }
+            }
+          },
+          "400": { "description": "Missing Bearer token" },
+          "401": { "description": "Invalid or expired token" }
+        }
+      }
+    },
+    "/api/contractors": {
+      "get": {
+        "tags": ["Contractor Service"],
+        "summary": "List all registered contractors",
+        "responses": {
+          "200": {
+            "description": "List of contractors retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Contractor" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Contractor Service"],
+        "summary": "Create contractor profile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/Contractor" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contractor created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Contractor" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/contractors/{id}": {
+      "get": {
+        "tags": ["Contractor Service"],
+        "summary": "Get contractor profile by ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contractor found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Contractor" } }
+            }
+          },
+          "404": { "description": "Contractor not found" }
+        }
+      },
+      "put": {
+        "tags": ["Contractor Service"],
+        "summary": "Update contractor profile",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Contractor" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contractor updated",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Contractor" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Contractor Service"],
+        "summary": "Delete contractor profile",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Contractor successfully deleted" }
+        }
+      }
+    },
+    "/api/equipment": {
+      "get": {
+        "tags": ["Equipment Service"],
+        "summary": "List all equipment in catalog",
+        "responses": {
+          "200": {
+            "description": "List of equipment items retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Equipment" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Equipment Service"],
+        "summary": "Register new machinery/equipment asset",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Equipment" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Equipment registered",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Equipment" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/equipment/{id}": {
+      "get": {
+        "tags": ["Equipment Service"],
+        "summary": "Get equipment details by ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Equipment found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Equipment" } }
+            }
+          },
+          "404": { "description": "Equipment not found" }
+        }
+      },
+      "put": {
+        "tags": ["Equipment Service"],
+        "summary": "Update equipment specifications",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Equipment" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Equipment updated",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Equipment" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Equipment Service"],
+        "summary": "Delete equipment asset",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Equipment deleted" }
+        }
+      }
+    },
+    "/api/equipment/{id}/status": {
+      "put": {
+        "tags": ["Equipment Service"],
+        "summary": "Update equipment operational status",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/EquipmentStatus" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Status updated",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Equipment" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/rentals": {
+      "get": {
+        "tags": ["Rental Service"],
+        "summary": "List all rental contracts",
+        "responses": {
+          "200": {
+            "description": "List of rentals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Rental" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Rental Service"],
+        "summary": "Create new rental order booking",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Rental" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rental created",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Rental" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/rentals/{id}": {
+      "get": {
+        "tags": ["Rental Service"],
+        "summary": "Get rental order details by ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rental found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Rental" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Rental Service"],
+        "summary": "Cancel / remove rental order",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Rental deleted" }
+        }
+      }
+    },
+    "/api/rentals/{id}/status": {
+      "put": {
+        "tags": ["Rental Service"],
+        "summary": "Update rental order status",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/RentalStatus" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rental status updated",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Rental" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/rentals/contractor/{contractorId}": {
+      "get": {
+        "tags": ["Rental Service"],
+        "summary": "Get rentals by contractor ID",
+        "parameters": [
+          { "name": "contractorId", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contractor rentals retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Rental" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rentals/equipment/{equipmentId}": {
+      "get": {
+        "tags": ["Rental Service"],
+        "summary": "Get rental history for an equipment ID",
+        "parameters": [
+          { "name": "equipmentId", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Equipment rental history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Rental" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dispatches": {
+      "get": {
+        "tags": ["Dispatch Service"],
+        "summary": "List all dispatch orders",
+        "responses": {
+          "200": {
+            "description": "List of dispatches",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Dispatch" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Dispatch Service"],
+        "summary": "Create new dispatch schedule",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/Dispatch" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Dispatch created",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Dispatch" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/dispatches/{id}": {
+      "get": {
+        "tags": ["Dispatch Service"],
+        "summary": "Get dispatch order by ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dispatch found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Dispatch" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Dispatch Service"],
+        "summary": "Delete dispatch schedule",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "204": { "description": "Dispatch deleted" }
+        }
+      }
+    },
+    "/api/dispatches/{id}/status": {
+      "put": {
+        "tags": ["Dispatch Service"],
+        "summary": "Update dispatch delivery status",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } },
+          { "name": "status", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/DispatchStatus" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dispatch status updated",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Dispatch" } }
+            }
+          }
+        }
+      }
+    },
+    "/api/dispatches/equipment/{equipmentId}": {
+      "get": {
+        "tags": ["Dispatch Service"],
+        "summary": "Get dispatches by equipment ID",
+        "parameters": [
+          { "name": "equipmentId", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dispatches retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Dispatch" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dispatches/contractor/{contractorId}": {
+      "get": {
+        "tags": ["Dispatch Service"],
+        "summary": "Get dispatches by contractor ID",
+        "parameters": [
+          { "name": "contractorId", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dispatches retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Dispatch" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dispatches/rental/{rentalId}": {
+      "get": {
+        "tags": ["Dispatch Service"],
+        "summary": "Get dispatches by rental ID",
+        "parameters": [
+          { "name": "rentalId", "in": "path", "required": true, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dispatches retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/Dispatch" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

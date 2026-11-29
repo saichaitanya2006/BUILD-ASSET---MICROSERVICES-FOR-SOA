@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildAsset Logistics | On-Demand Construction Equipment & Dispatch Platform</title>
+    <meta name="description" content="Enterprise heavy construction machinery rental, multi-site asset tracking, and job-site dispatch operations platform.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <!-- AUTHENTICATION / LOGIN SCREEN -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-backdrop-glow"></div>
+        <div class="auth-grid-bg"></div>
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="auth-brand-logo">
+                    <i class="fa-solid fa-trowel-bricks text-amber"></i>
+                </div>
+                <div class="auth-brand-info">
+                    <h1>BuildAsset</h1>
+                    <span class="auth-badge">ENTERPRISE LOGISTICS OS</span>
+                </div>
+            </div>
+            
+            <p class="auth-tagline">On-Demand Heavy Machinery Rental & Multi-Site Dispatch Mesh</p>
+
+            <!-- Auth Tabs -->
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab-btn active" id="tabSignInBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+                <button type="button" class="auth-tab-btn" id="tabRegisterBtn">
+                    <i class="fa-solid fa-user-plus"></i> Register Account
+                </button>
+            </div>
+
+            <!-- TAB 1: SIGN IN FORM -->
+            <div class="auth-tab-content active" id="authSignInContent">
+                <!-- Demo Quick Selector Chips -->
+                <div class="demo-accounts-box">
+                    <span class="demo-title"><i class="fa-solid fa-bolt text-amber"></i> Quick 1-Click Demo Profiles:</span>
+                    <div class="demo-chips">
+                        <button type="button" class="demo-chip" data-user="contractor_apex" data-pass="apex123" title="Marcus Vance - Apex Heavy Infra">
+                            <i class="fa-solid fa-helmet-safety text-amber"></i> Contractor (Apex)
+                        </button>
+                        <button type="button" class="demo-chip" data-user="contractor_titan" data-pass="titan123" title="Elena Rostova - Titan Earthworks">
+                            <i class="fa-solid fa-trowel text-orange"></i> Contractor (Titan)
+                        </button>
+                        <button type="button" class="demo-chip" data-user="manager_fleet" data-pass="fleet123" title="David Chen - Fleet Manager">
+                            <i class="fa-solid fa-truck-monster text-blue"></i> Fleet Manager
+                        </button>
+                        <button type="button" class="demo-chip" data-user="dispatch_officer" data-pass="dispatch123" title="Sarah Jenkins - Dispatch Officer">
+                            <i class="fa-solid fa-satellite-dish text-purple"></i> Dispatch Officer
+                        </button>
+                        <button type="button" class="demo-chip" data-user="admin" data-pass="admin123" title="Global HQ Admin">
+                            <i class="fa-solid fa-shield-halved text-red"></i> HQ Admin
+                        </button>
+                    </div>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginUsername"><i class="fa-solid fa-user"></i> Username / Account</label>
+                        <input type="text" id="loginUsername" class="form-control" placeholder="Enter username (e.g. contractor_apex)" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                        <div class="password-input-wrap">
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter password (e.g. apex123)" required autocomplete="current-password">
+                            <button type="button" class="btn-toggle-pwd" id="toggleLoginPwd" title="Show/Hide password">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="auth-meta-row">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe" checked>
+                            <span>Keep me signed in</span>
+                        </label>
+                        <span class="auth-security-badge"><i class="fa-solid fa-shield-check text-green"></i> JWT Verified</span>
+                    </div>
+
+                    <div id="loginErrorMsg" class="auth-error-box" style="display: none;"></div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-auth" id="loginSubmitBtn">
+                        <span>Sign In to Platform</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- TAB 2: REGISTER FORM -->
+            <div class="auth-tab-content" id="authRegisterContent">
+                <form id="authRegisterForm" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-user"></i> Username</label>
+                            <input type="text" id="authRegUsername" class="form-control" placeholder="e.g. contractor_summit" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-lock"></i> Password</label>
+                            <div class="password-input-wrap">
+                                <input type="password" id="authRegPassword" class="form-control" placeholder="••••••••" required>
+                                <button type="button" class="btn-toggle-pwd" id="toggleRegPwd">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-building"></i> Company Name</label>
+                        <input type="text" id="authRegCompany" class="form-control" placeholder="e.g. Summit Construction LLC" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-user-tie"></i> Contact Person</label>
+                            <input type="text" id="authRegContact" class="form-control" placeholder="e.g. Alex Morgan" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                            <input type="email" id="authRegEmail" class="form-control" placeholder="e.g. alex@summit.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-phone"></i> Phone Number</label>
+                            <input type="text" id="authRegPhone" class="form-control" placeholder="+1-312-555-0155">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-id-card"></i> License Number</label>
+                            <input type="text" id="authRegLicense" class="form-control" placeholder="LIC-IL-772910">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-location-dot"></i> Business / Depot Address</label>
+                        <input type="text" id="authRegAddress" class="form-control" placeholder="e.g. 500 Lake Shore Drive, Chicago, IL">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-credit-card"></i> Initial Credit ($)</label>
+                            <input type="number" id="authRegCredit" class="form-control" value="200000" step="5000">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fa-solid fa-shield"></i> Role</label>
+                            <select id="authRegRole" class="form-control" required>
+                                <option value="ROLE_CONTRACTOR">Contractor / Builder</option>
+                                <option value="ROLE_FLEET_MANAGER">Fleet Manager</option>
+                                <option value="ROLE_DISPATCH_OFFICER">Dispatch Officer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="registerErrorMsg" class="auth-error-box" style="display: none;"></div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-auth" id="registerSubmitBtn">
+                        <span>Create Account & Sign In</span>
+                        <i class="fa-solid fa-user-check"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="auth-footer-note">
+                <i class="fa-solid fa-shield-halved text-amber"></i> Protected by Spring Cloud JWT & Gateway Microservice Mesh
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-trowel-bricks text-amber"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>BuildAsset</h2>
+                    <span class="badge-sub">LOGISTICS OS</span>
+                </div>
+            </div>
+
+            <!-- User Auth Profile Widget -->
+            <div class="user-profile-card" id="userProfileCard">
+                <div class="avatar" id="userAvatar">BA</div>
+                <div class="user-info">
+                    <h4 id="displayUsername">contractor_apex</h4>
+                    <span class="user-role" id="displayRole">CONTRACTOR</span>
+                </div>
+                <button class="btn btn-xs btn-signout-sidebar" id="logoutBtn" title="Sign Out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <div class="nav-section-title">PLATFORM CORE</div>
+                <a href="#overview" class="nav-link active" id="navOverview">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Fleet & Operations</span>
+                </a>
+                <a href="#equipment" class="nav-link" id="navEquipment">
+                    <i class="fa-solid fa-truck-monster"></i>
+                    <span>Equipment Catalog</span>
+                </a>
+                <a href="#rentals" class="nav-link" id="navRentals">
+                    <i class="fa-solid fa-file-contract"></i>
+                    <span>Rental Contracts</span>
+                </a>
+                <a href="#dispatch" class="nav-link" id="navDispatch">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                    <span>Dispatch Radar</span>
+                    <span class="pulse-indicator"></span>
+                </a>
+                <a href="#maintenance" class="nav-link" id="navMaintenance">
+                    <i class="fa-solid fa-wrench"></i>
+                    <span>Yard & Maintenance</span>
+                </a>
+
+                <div class="nav-section-title">INTEGRATION & TESTING</div>
+                <a href="#e2e-runner" class="nav-link" id="navE2e">
+                    <i class="fa-solid fa-vial-circle-check text-amber"></i>
+                    <span>E2E Test Runner</span>
+                </a>
+                <a href="#service-mesh" class="nav-link" id="navMesh">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span>Eureka Mesh Status</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn btn-block btn-signout-sidebar-full" id="sidebarFooterSignOutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    <span>API Gateway : 8080</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <div class="header-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search machinery, SKU, contracts, sites...">
+                </div>
+
+                <div class="header-actions">
+                    <!-- Quick Switch User Pill -->
+                    <div class="auth-selector-pill">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <select id="quickAccountSelect">
+                            <option value="contractor_apex">contractor_apex (Apex Heavy Infra)</option>
+                            <option value="contractor_titan">contractor_titan (Titan Earthworks)</option>
+                            <option value="manager_fleet">manager_fleet (Fleet Manager)</option>
+                            <option value="dispatch_officer">dispatch_officer (Dispatch Control)</option>
+                            <option value="admin">admin (Global HQ)</option>
+                        </select>
+                    </div>
+
+                    <!-- Contractor Credit Widget -->
+                    <div class="credit-pill" id="creditPill">
+                        <span class="label">Available Credit:</span>
+                        <span class="value" id="creditDisplay">$250,000</span>
+                    </div>
+
+                    <button class="btn btn-outline" id="btnRegisterContractor">
+                        <i class="fa-solid fa-user-plus"></i> New Contractor
+                    </button>
+                    <button class="btn btn-primary" id="btnNewRental">
+                        <i class="fa-solid fa-plus"></i> New Rental
+                    </button>
+
+                    <!-- Prominent Header Sign Out Button -->
+                    <button class="btn btn-signout-header" id="topSignOutBtn" title="Sign Out of BuildAsset Platform">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Sign Out</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Notification Toast Container -->
+            <div id="toastContainer" class="toast-container"></div>
+
+            <!-- VIEW 1: FLEET & OPERATIONS OVERVIEW -->
+            <section id="viewOverview" class="content-view active">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">Fleet Telemetry & Dispatch Operations</h1>
+                        <p class="page-subtitle">Real-time heavy machinery inventory, utilization rate, and active job-site logistics.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="refreshTelemetryBtn">
+                        <i class="fa-solid fa-arrows-rotate"></i> Refresh Telemetry
+                    </button>
+                </div>
+
+                <!-- Metric Cards Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-amber-soft">
+                            <i class="fa-solid fa-tractor text-amber"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Total Fleet Units</span>
+                            <h3 class="stat-value" id="statTotalFleet">--</h3>
+                            <span class="stat-trend text-muted">Across 4 regional depots</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green-soft">
+                            <i class="fa-solid fa-circle-check text-green"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Ready for Rental</span>
+                            <h3 class="stat-value" id="statAvailable">--</h3>
+                            <span class="stat-trend text-green"><i class="fa-solid fa-bolt"></i> Instant Dispatch</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue-soft">
+                            <i class="fa-solid fa-hard-hat text-blue"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Deployed on Job Sites</span>
+                            <h3 class="stat-value" id="statRented">--</h3>
+                            <span class="stat-trend text-blue">Active rental contracts</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-purple-soft">
+                            <i class="fa-solid fa-truck-moving text-purple"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Haulage in Transit</span>
+                            <h3 class="stat-value" id="statInDispatch">--</h3>
+                            <span class="stat-trend text-purple">Live GPS Waypoints</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-orange-soft">
+                            <i class="fa-solid fa-gauge-high text-orange"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-label">Fleet Utilization</span>
+                            <h3 class="stat-value" id="statUtilization">--%</h3>
+                            <div class="progress-bar-small">
+                                <div class="progress-fill" id="utilizationFill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Two-Column Overview Layout -->
+                <div class="dashboard-split">
+                    <!-- Active Live Dispatches Panel -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <i class="fa-solid fa-satellite text-amber"></i>
+                                <span>Active Dispatch Missions</span>
+                            </div>
+                            <button class="btn btn-xs btn-outline" id="viewAllDispatchesBtn">View All Radar</button>
+                        </div>
+                        <div class="panel-body" id="activeDispatchesList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Depot Inventory Distribution -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="panel-title">
+                                <i class="fa-solid fa-warehouse text-blue"></i>
+                                <span>Depot Distribution & Yards</span>
+                            </div>
+                        </div>
+                        <div class="panel-body" id="depotDistributionList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: EQUIPMENT CATALOG -->
+            <section id="viewEquipment" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">Heavy Equipment Fleet Catalog</h1>
+                        <p class="page-subtitle">Browse earthmoving machinery, tower cranes, haulers, pumps, and compactors.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="openQuoteModalBtn">
+                            <i class="fa-solid fa-calculator"></i> Quote Calculator
+                        </button>
+                        <button class="btn btn-primary" id="addNewEquipmentBtn">
+                            <i class="fa-solid fa-plus"></i> Add Machinery
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Filters Bar -->
+                <div class="filter-toolbar">
+                    <div class="category-chips" id="categoryChips">
+                        <button class="chip active" data-category="">All Machinery</button>
+                        <button class="chip" data-category="EARTHMOVING">Earthmoving</button>
+                        <button class="chip" data-category="CRANES_LIFTING">Cranes & Lifting</button>
+                        <button class="chip" data-category="MATERIAL_HANDLING">Material Handling</button>
+                        <button class="chip" data-category="CONCRETE_PAVING">Concrete & Paving</button>
+                        <button class="chip" data-category="HAULAGE_TRUCKS">Haulage Trucks</button>
+                        <button class="chip" data-category="POWER_PUMPS">Power & Pumps</button>
+                    </div>
+
+                    <div class="filter-controls">
+                        <select id="statusFilterSelect" class="form-select">
+                            <option value="">All Statuses</option>
+                            <option value="AVAILABLE">Available Only</option>
+                            <option value="RENTED">Rented</option>
+                            <option value="IN_DISPATCH">In Dispatch</option>
+                            <option value="UNDER_MAINTENANCE">Maintenance</option>
+                        </select>
+                        <select id="depotFilterSelect" class="form-select">
+                            <option value="">All Depots</option>
+                            <option value="North Hub Depot">North Hub Depot</option>
+                            <option value="Central Yard Depot">Central Yard Depot</option>
+                            <option value="West Quarry Depot">West Quarry Depot</option>
+                            <option value="South Logistics Center">South Logistics Center</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Machinery Cards Grid -->
+                <div class="machinery-grid" id="machineryGrid">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- VIEW 3: RENTAL CONTRACTS -->
+            <section id="viewRentals" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">Rental Booking & Contract Workflows</h1>
+                        <p class="page-subtitle">Manage contracts, tiered discount durations, insurance waivers, and approval stages.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btnCreateContract">
+                        <i class="fa-solid fa-file-signature"></i> Create Rental Contract
+                    </button>
+                </div>
+
+                <!-- Rental Contracts Table Card -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>All Rental Contracts</span>
+                        </div>
+                        <div class="panel-actions">
+                            <select id="rentalStatusFilter" class="form-select-sm">
+                                <option value="">All Contract Statuses</option>
+                                <option value="REQUESTED">Requested</option>
+                                <option value="APPROVED">Approved</option>
+                                <option value="DISPATCH_PENDING">Dispatch Pending</option>
+                                <option value="ACTIVE">Active (On Site)</option>
+                                <option value="COMPLETED">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-body no-padding">
+                        <div class="table-responsive">
+                            <table class="data-table" id="rentalsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Contract #</th>
+                                        <th>Equipment</th>
+                                        <th>Contractor</th>
+                                        <th>Rental Period</th>
+                                        <th>Duration</th>
+                                        <th>Grand Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rentalsTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: DISPATCH RADAR & LIVE GPS -->
+            <section id="viewDispatch" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">Dispatch Radar & Heavy Haul Mission Control</h1>
+                        <p class="page-subtitle">Track lowbed transport trailers, GPS waypoints, milestones, and automated asset status sync.</p>
+                    </div>
+                    <button class="btn btn-primary" id="scheduleDispatchBtn">
+                        <i class="fa-solid fa-truck-ramp-box"></i> Schedule Dispatch
+                    </button>
+                </div>
+
+                <div class="dispatch-layout">
+                    <!-- Dispatches Selector List -->
+                    <div class="dispatch-sidebar">
+                        <div class="dispatch-sidebar-header">
+                            <h4>Dispatch Records</h4>
+                            <span class="badge" id="dispatchCountBadge">0</span>
+                        </div>
+                        <div class="dispatch-items-list" id="dispatchItemsList">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Dispatch Detail & Live Telemetry Panel -->
+                    <div class="dispatch-detail-panel" id="dispatchDetailPanel">
+                        <div class="empty-state" id="dispatchEmptyState">
+                            <i class="fa-solid fa-satellite-dish fa-3x text-muted"></i>
+                            <h3>Select a Dispatch Record</h3>
+                            <p>Select any dispatch from the left to view route telemetry, milestone controls, and GPS logs.</p>
+                        </div>
+
+                        <div class="dispatch-content" id="dispatchActiveContent" style="display: none;">
+                            <!-- Active Dispatch Header -->
+                            <div class="dispatch-active-header">
+                                <div>
+                                    <div class="d-flex align-center gap-2">
+                                        <span class="tracking-code" id="activeDispatchTracking">DSP-XXXX</span>
+                                        <span class="status-badge" id="activeDispatchStatus">IN_TRANSIT</span>
+                                    </div>
+                                    <h3 id="activeDispatchTitle" class="mt-1">Caterpillar 349 Excavator</h3>
+                                    <p class="text-muted" id="activeDispatchCarrier">Carrier: Midwest Heavy Haul Logistics | Plate: IL-HVY-4481</p>
+                                </div>
+
+                                <!-- Status Transition Controls -->
+                                <div class="milestone-actions" id="milestoneActions">
+                                    <span class="label">Advance Milestone:</span>
+                                    <div class="btn-group" id="milestoneBtnGroup">
+                                        <!-- Milestone action buttons populated dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Route Visual Progress Bar -->
+                            <div class="route-progress-card">
+                                <div class="route-nodes">
+                                    <div class="route-node completed" id="nodeOrigin">
+                                        <div class="node-icon"><i class="fa-solid fa-warehouse"></i></div>
+                                        <div class="node-info">
+                                            <span class="node-label">Origin Depot</span>
+                                            <strong id="nodeOriginName">North Hub Depot</strong>
+                                        </div>
+                                    </div>
+
+                                    <div class="route-line-container">
+                                        <div class="route-line-fill" id="routeLineFill" style="width: 50%;"></div>
+                                        <div class="truck-marker" id="truckMarker" style="left: 50%;">
+                                            <i class="fa-solid fa-truck"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="route-node" id="nodeDest">
+                                        <div class="node-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div class="node-info">
+                                            <span class="node-label">Job Site Destination</span>
+                                            <strong id="nodeDestName">Skyline Heights Site</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Synchronized Microservice Lifecycle Indicator -->
+                            <div class="sync-banner">
+                                <div class="sync-title">
+                                    <i class="fa-solid fa-arrows-rotate fa-spin text-amber"></i>
+                                    <strong>Real-Time Microservice Status Synchronization</strong>
+                                </div>
+                                <div class="sync-grid">
+                                    <div class="sync-card">
+                                        <span class="service-tag">EQUIPMENT SERVICE (:8082)</span>
+                                        <div class="sync-status-display">
+                                            <span>Current Asset Status:</span>
+                                            <strong id="syncEquipmentStatusBadge" class="status-badge status-in_dispatch">IN_DISPATCH</strong>
+                                        </div>
+                                    </div>
+                                    <div class="sync-card">
+                                        <span class="service-tag">RENTAL SERVICE (:8083)</span>
+                                        <div class="sync-status-display">
+                                            <span>Rental Lifecycle:</span>
+                                            <strong id="syncRentalStatusBadge" class="status-badge status-active">ACTIVE</strong>
+                                        </div>
+                                    </div>
+                                    <div class="sync-card">
+                                        <span class="service-tag">DISPATCH SERVICE (:8084)</span>
+                                        <div class="sync-status-display">
+                                            <span>Haulage Milestone:</span>
+                                            <strong id="syncDispatchStatusBadge" class="status-badge status-in_transit">IN_TRANSIT</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Waypoint Telemetry Log & Add Checkpoint -->
+                            <div class="dashboard-split mt-3">
+                                <div class="panel">
+                                    <div class="panel-header">
+                                        <div class="panel-title">
+                                            <i class="fa-solid fa-route"></i>
+                                            <span>GPS Waypoint Log</span>
+                                        </div>
+                                        <button class="btn btn-xs btn-outline" id="openAddCheckpointBtn">
+                                            <i class="fa-solid fa-plus"></i> Add Waypoint
+                                        </button>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="timeline" id="waypointsTimeline">
+                                            <!-- Waypoints populated dynamically -->
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel">
+                                    <div class="panel-header">
+                                        <div class="panel-title">
+                                            <i class="fa-solid fa-clipboard-check"></i>
+                                            <span>Proof of Delivery (POD) & Inspection</span>
+                                        </div>
+                                    </div>
+                                    <div class="panel-body" id="podPanelBody">
+                                        <!-- POD Details -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: YARD & MAINTENANCE -->
+            <section id="viewMaintenance" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">Yard Operations & Machinery Maintenance</h1>
+                        <p class="page-subtitle">Schedule routine servicing, track repairs, boom certifications, and return inspections.</p>
+                    </div>
+                    <button class="btn btn-primary" id="scheduleMaintenanceBtn">
+                        <i class="fa-solid fa-wrench"></i> Schedule Maintenance
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Maintenance Records & Work Orders</span>
+                        </div>
+                    </div>
+                    <div class="panel-body no-padding">
+                        <div class="table-responsive">
+                            <table class="data-table" id="maintenanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Work Order ID</th>
+                                        <th>Equipment SKU / Name</th>
+                                        <th>Service Type</th>
+                                        <th>Scheduled Date</th>
+                                        <th>Technician</th>
+                                        <th>Cost</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="maintenanceTableBody">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: AUTOMATED E2E TEST RUNNER -->
+            <section id="viewE2eRunner" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">End-to-End System Test Runner</h1>
+                        <p class="page-subtitle">Execute live automated integration test scenarios across all 5 microservices via the API Gateway.</p>
+                    </div>
+                    <button class="btn btn-warning" id="startE2eTestBtn">
+                        <i class="fa-solid fa-play"></i> Run Complete E2E Scenario
+                    </button>
+                </div>
+
+                <div class="e2e-card">
+                    <div class="e2e-header">
+                        <div class="e2e-title">
+                            <i class="fa-solid fa-microchip text-amber"></i>
+                            <span>Full Construction Lifecycle Scenario Execution</span>
+                        </div>
+                        <span class="badge" id="e2eOverallStatus">READY TO EXECUTE</span>
+                    </div>
+                    <p class="text-muted">
+                        This test orchestrates the complete end-to-end business flow:
+                        <strong>Contractor Auth &rarr; Heavy Equipment Catalog &rarr; Quote Calculation &rarr; Rental Booking &rarr; Credit Lock &rarr; Dispatch Scheduling &rarr; IN_TRANSIT Status Sync &rarr; Job-Site Delivery &rarr; Return to Depot &rarr; Asset Release</strong>.
+                    </p>
+
+                    <div class="e2e-stepper" id="e2eStepper">
+                        <!-- 8 Step items populated dynamically -->
+                    </div>
+
+                    <div class="e2e-console">
+                        <div class="console-header">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span>Live HTTP / REST Execution Logs</span>
+                            <button class="btn btn-xs btn-outline" id="clearLogsBtn">Clear</button>
+                        </div>
+                        <pre class="console-body" id="e2eConsoleLogs">// Ready to run automated integration tests. Click 'Run Complete E2E Scenario' above.</pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 7: SERVICE MESH STATUS -->
+            <section id="viewServiceMesh" class="content-view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="page-title">Netflix Eureka Discovery & Service Mesh</h1>
+                        <p class="page-subtitle">Real-time health, port bindings, and load balancing status for all microservices.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="refreshMeshBtn">
+                        <i class="fa-solid fa-arrows-rotate"></i> Ping Services
+                    </button>
+                </div>
+
+                <div class="mesh-grid" id="meshGrid">
+                    <!-- Microservice cards populated dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: INSTANT QUOTE ESTIMATOR -->
+    <div class="modal-overlay" id="quoteModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-calculator text-amber"></i> Instant Rental Quote Calculator</h3>
+                <button class="close-modal-btn" data-close="quoteModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="quoteForm">
+                    <div class="form-group">
+                        <label>Select Heavy Equipment</label>
+                        <select id="quoteEquipmentSelect" class="form-control" required></select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="quoteStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" id="quoteEndDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" id="quoteInsuranceWaiver" checked>
+                        <label for="quoteInsuranceWaiver">Include Damage & Equipment Loss Waiver (5%)</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-2">Calculate Quote</button>
+                </form>
+
+                <!-- Calculated Result Container -->
+                <div id="quoteResultCard" class="quote-result-card" style="display: none;">
+                    <h4>Estimated Quotation Breakdown</h4>
+                    <div class="quote-breakdown">
+                        <div class="quote-row">
+                            <span>Rental Duration:</span>
+                            <strong id="qResDays">7 Days</strong>
+                        </div>
+                        <div class="quote-row">
+                            <span>Base Rental Rate:</span>
+                            <span id="qResBase">$12,950.00</span>
+                        </div>
+                        <div class="quote-row text-green">
+                            <span>Volume Discount:</span>
+                            <span id="qResDiscount">-$1,295.00 (10%)</span>
+                        </div>
+                        <div class="quote-row">
+                            <span>Mobilization Delivery:</span>
+                            <span id="qResDelivery">$350.00</span>
+                        </div>
+                        <div class="quote-row">
+                            <span>Insurance Waiver:</span>
+                            <span id="qResInsurance">$582.75</span>
+                        </div>
+                        <div class="quote-row">
+                            <span>Tax (8.25%):</span>
+                            <span id="qResTax">$1,038.48</span>
+                        </div>
+                        <div class="quote-row">
+                            <span>Refundable Security Deposit:</span>
+                            <span id="qResDeposit">$5,000.00</span>
+                        </div>
+                        <div class="quote-total-row">
+                            <span>Estimated Grand Total:</span>
+                            <strong id="qResTotal" class="text-amber">$18,626.23</strong>
+                        </div>
+                    </div>
+                    <button class="btn btn-warning btn-block mt-3" id="qBookDirectBtn">
+                        <i class="fa-solid fa-arrow-right"></i> Book With This Quote
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NEW RENTAL BOOKING -->
+    <div class="modal-overlay" id="rentalModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-contract text-amber"></i> Create Rental Booking Contract</h3>
+                <button class="close-modal-btn" data-close="rentalModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newRentalForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contractor / Client</label>
+                            <select id="rentalContractorSelect" class="form-control" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Equipment Unit</label>
+                            <select id="rentalEquipmentSelect" class="form-control" required></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Start Date</label>
+                            <input type="date" id="rentalStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>End Date</label>
+                            <input type="date" id="rentalEndDate" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Site Delivery Address</label>
+                        <input type="text" id="rentalJobSiteAddress" class="form-control" placeholder="e.g. 750 South Clark St, Chicago, IL" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Site Contact Person</label>
+                            <input type="text" id="rentalSiteContact" class="form-control" placeholder="Site Engineer / Superintendent">
+                        </div>
+                        <div class="form-group">
+                            <label>Site Contact Phone</label>
+                            <input type="text" id="rentalSitePhone" class="form-control" placeholder="+1-312-555-0199">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Special Dispatch / Delivery Instructions</label>
+                        <textarea id="rentalInstructions" class="form-control" rows="2" placeholder="Gate codes, delivery time constraints, ground conditions..."></textarea>
+                    </div>
+
+                    <div class="form-check">
+                        <input type="checkbox" id="rentalInsuranceCheck" checked>
+                        <label for="rentalInsuranceCheck">Include Damage Waiver Protection (5%)</label>
+                    </div>
+
+                    <div class="modal-actions mt-3">
+                        <button type="button" class="btn btn-outline" data-close="rentalModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Generate Contract & Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SCHEDULE DISPATCH -->
+    <div class="modal-overlay" id="dispatchModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-truck-ramp-box text-amber"></i> Schedule Job-Site Dispatch</h3>
+                <button class="close-modal-btn" data-close="dispatchModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="newDispatchForm">
+                    <div class="form-group">
+                        <label>Select Approved Rental Contract</label>
+                        <select id="dispatchRentalSelect" class="form-control" required></select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Origin Depot / Yard</label>
+                            <input type="text" id="dispatchOriginDepot" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Destination Job Site</label>
+                            <input type="text" id="dispatchDestinationSite" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Carrier / Heavy Haul Co.</label>
+                            <input type="text" id="dispatchCarrierName" class="form-control" value="Midwest Heavy Haul Logistics LLC">
+                        </div>
+                        <div class="form-group">
+                            <label>Assigned Driver</label>
+                            <input type="text" id="dispatchDriverName" class="form-control" value="Raymond Jenkins">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Transport Vehicle Plate</label>
+                            <input type="text" id="dispatchVehiclePlate" class="form-control" value="IL-HVY-902">
+                        </div>
+                        <div class="form-group">
+                            <label>Trailer Type</label>
+                            <input type="text" id="dispatchTrailerType" class="form-control" value="4-Axle Hydraulic Lowbed RGN">
+                        </div>
+                    </div>
+
+                    <div class="modal-actions mt-3">
+                        <button type="button" class="btn btn-outline" data-close="dispatchModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Dispatch Mission</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD WAYPOINT CHECKPOINT -->
+    <div class="modal-overlay" id="checkpointModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-map-pin text-amber"></i> Add GPS Checkpoint Event</h3>
+                <button class="close-modal-btn" data-close="checkpointModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkpointForm">
+                    <div class="form-group">
+                        <label>Location / Waypoint Name</label>
+                        <input type="text" id="wpLocationName" class="form-control" placeholder="e.g. I-294 Tollway Exit 14" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Latitude</label>
+                            <input type="number" step="0.0001" id="wpLatitude" class="form-control" value="41.9120" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Longitude</label>
+                            <input type="number" step="0.0001" id="wpLongitude" class="form-control" value="-87.8100" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Speed (MPH)</label>
+                            <input type="number" id="wpSpeed" class="form-control" value="48">
+                        </div>
+                        <div class="form-group">
+                            <label>Route Progress (%)</label>
+                            <input type="number" id="wpProgress" class="form-control" value="60" min="0" max="100">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Telemetry Notes</label>
+                        <input type="text" id="wpNote" class="form-control" placeholder="Tollway passed. Escort vehicles in position.">
+                    </div>
+                    <div class="modal-actions mt-3">
+                        <button type="button" class="btn btn-outline" data-close="checkpointModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Log Waypoint</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD EQUIPMENT -->
+    <div class="modal-overlay" id="addEquipmentModal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-plus text-amber"></i> Add New Construction Machinery</h3>
+                <button class="close-modal-btn" data-close="addEquipmentModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addEquipmentForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>SKU Code</label>
+                            <input type="text" id="eqSku" class="form-control" placeholder="e.g. VOL-EXC-EC480" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Machinery Name</label>
+                            <input type="text" id="eqName" class="form-control" placeholder="e.g. Volvo EC480E Crawler Excavator" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Manufacturer</label>
+                            <input type="text" id="eqManufacturer" class="form-control" placeholder="e.g. Volvo / Caterpillar" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="eqCategory" class="form-control" required>
+                                <option value="EARTHMOVING">Earthmoving</option>
+                                <option value="CRANES_LIFTING">Cranes & Lifting</option>
+                                <option value="MATERIAL_HANDLING">Material Handling</option>
+                                <option value="CONCRETE_PAVING">Concrete & Paving</option>
+                                <option value="HAULAGE_TRUCKS">Haulage Trucks</option>
+                                <option value="POWER_PUMPS">Power & Pumps</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Daily Rate ($)</label>
+                            <input type="number" id="eqDailyRate" class="form-control" value="1800" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hourly Rate ($)</label>
+                            <input type="number" id="eqHourlyRate" class="form-control" value="230" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Security Deposit ($)</label>
+                            <input type="number" id="eqDeposit" class="form-control" value="5000" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Depot Location</label>
+                            <select id="eqDepot" class="form-control" required>
+                                <option value="North Hub Depot">North Hub Depot</option>
+                                <option value="Central Yard Depot">Central Yard Depot</option>
+                                <option value="West Quarry Depot">West Quarry Depot</option>
+                                <option value="South Logistics Center">South Logistics Center</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Engine Horsepower</label>
+                            <input type="number" id="eqHp" class="form-control" value="385">
+                        </div>
+                    </div>
+                    <div class="modal-actions mt-3">
+                        <button type="button" class="btn btn-outline" data-close="addEquipmentModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save to Catalog</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SCHEDULE MAINTENANCE -->
+    <div class="modal-overlay" id="maintenanceModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-wrench text-amber"></i> Schedule Machinery Maintenance</h3>
+                <button class="close-modal-btn" data-close="maintenanceModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="maintenanceForm">
+                    <div class="form-group">
+                        <label>Select Equipment</label>
+                        <select id="maintEquipmentSelect" class="form-control" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Service Type</label>
+                        <select id="maintServiceType" class="form-control" required>
+                            <option value="ROUTINE_INSPECTION">Routine Inspection</option>
+                            <option value="OIL_HYDRAULIC_SERVICE">Oil & Hydraulic Fluid Service</option>
+                            <option value="UNDERCARRIAGE_TRACK_REPAIR">Undercarriage & Track Repair</option>
+                            <option value="BOOM_CABLE_CERTIFICATION">Boom & Cable Load Certification</option>
+                            <option value="ENGINE_TRANSMISSION_OVERHAUL">Engine & Transmission Overhaul</option>
+                            <option value="EMERGENCY_FIELD_REPAIR">Emergency Field Repair</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Scheduled Date</label>
+                            <input type="date" id="maintScheduledDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Estimated Cost ($)</label>
+                            <input type="number" id="maintCost" class="form-control" value="1500">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Assigned Certified Technician</label>
+                        <input type="text" id="maintTech" class="form-control" value="Mark Sullivan (Master Tech)">
+                    </div>
+                    <div class="form-group">
+                        <label>Work Order Notes</label>
+                        <textarea id="maintNotes" class="form-control" rows="2" placeholder="Inspection items and parts to replace..."></textarea>
+                    </div>
+                    <div class="modal-actions mt-3">
+                        <button type="button" class="btn btn-outline" data-close="maintenanceModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Schedule Work Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTER CONTRACTOR -->
+    <div class="modal-overlay" id="registerContractorModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-plus text-amber"></i> Register Contractor / Account</h3>
+                <button class="close-modal-btn" data-close="registerContractorModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerContractorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="regUsername" class="form-control" placeholder="e.g. contractor_summit" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" id="regCompanyName" class="form-control" placeholder="e.g. Summit Construction LLC" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Person</label>
+                            <input type="text" id="regContactPerson" class="form-control" placeholder="e.g. Alex Morgan" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="regEmail" class="form-control" placeholder="e.g. alex@summit.com" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" id="regPhone" class="form-control" placeholder="+1-312-555-0155">
+                        </div>
+                        <div class="form-group">
+                            <label>License Number</label>
+                            <input type="text" id="regLicense" class="form-control" placeholder="LIC-IL-772910">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Headquarters / Business Address</label>
+                        <input type="text" id="regAddress" class="form-control" placeholder="e.g. 500 Lake Shore Drive, Chicago, IL">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Initial Credit Limit ($)</label>
+                            <input type="number" id="regCreditLimit" class="form-control" value="200000" step="5000">
+                        </div>
+                        <div class="form-group">
+                            <label>Account Role</label>
+                            <select id="regRole" class="form-control" required>
+                                <option value="ROLE_CONTRACTOR">Contractor / Builder</option>
+                                <option value="ROLE_FLEET_MANAGER">Fleet Manager</option>
+                                <option value="ROLE_DISPATCH_OFFICER">Dispatch Officer</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-actions mt-3">
+                        <button type="button" class="btn btn-outline" data-close="registerContractorModal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
